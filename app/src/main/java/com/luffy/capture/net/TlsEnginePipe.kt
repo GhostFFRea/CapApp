@@ -112,7 +112,7 @@ class TlsEnginePipe(
                         val r = wrapAndSend(ByteBuffer.allocate(0))
                         if (r.handshakeStatus == HandshakeStatus.FINISHED) finished = true
                     }
-                    HandshakeStatus.NEED_UNWRAP, HandshakeStatus.NEED_UNWRAP_AGAIN -> {
+                    HandshakeStatus.NEED_UNWRAP -> {
                         val r = unwrapOnce()
                         if (r.status == SSLEngineResult.Status.CLOSED) throw IOException("App closed the TLS connection")
                         if (r.handshakeStatus == HandshakeStatus.FINISHED) finished = true
